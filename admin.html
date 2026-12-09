@@ -17,6 +17,7 @@ button,input,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
 .side a{padding:13px 24px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(251,248,242,.6);cursor:pointer;border-left:2px solid transparent;text-decoration:none}
 .side a:hover{color:var(--gold-l)}.side a.on{color:#fff;border-color:var(--gold);background:rgba(165,140,94,.15)}
 .side .pv{margin-top:auto;border-top:1px solid rgba(255,255,255,.1)}
+#nav{display:flex;flex-direction:column;padding:12px 0}#nav a{display:block}
 .main{margin-left:230px;flex:1;min-width:0}
 .top{position:sticky;top:0;z-index:40;background:var(--cream);border-bottom:1px solid var(--rule);height:62px;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
 .top h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;font-weight:500}
@@ -56,7 +57,7 @@ input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:140px;re
 .acts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .toast{position:fixed;bottom:28px;right:28px;background:var(--ink);color:#fff;padding:13px 22px;font-size:10px;letter-spacing:2px;text-transform:uppercase;z-index:9999;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:none}.toast.e{background:var(--red)}.toast.ok{background:var(--green)}
-@media(max-width:800px){body{display:block}.side{position:static;width:100%;flex-direction:row;overflow-x:auto}.side .lg,.side .pv{display:none}.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}.side a.on{border-bottom-color:var(--gold)}.main{margin:0}.pg{padding:18px}.fg{grid-template-columns:1fr}.row{flex-wrap:wrap}.top{padding:0 16px}.fr{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){body{display:block}.side{position:static;width:100%;flex-direction:row;overflow-x:auto}.side .lg,.side .pv{display:none}#nav{flex-direction:row;padding:0}.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}.side a.on{border-bottom-color:var(--gold)}.main{margin:0}.pg{padding:18px}.fg{grid-template-columns:1fr}.row{flex-wrap:wrap}.top{padding:0 16px}.fr{grid-template-columns:repeat(3,1fr)}}
 </style></head><body>
 <div id="gate"><div><h2>Admin Access</h2><input type="password" id="pw" placeholder="Password" onkeydown="if(event.key==='Enter')login()"><button class="btn" style="width:100%" onclick="login()">Enter</button><p id="pe" style="color:var(--red);font-size:11px;margin-top:14px;display:none">Incorrect password</p></div></div>
 <aside class="side"><div class="lg">Golden Glow<small>Admin Panel</small></div><div id="nav"></div><a class="pv" href="index.html" target="_blank">↗ Preview Website</a></aside>
