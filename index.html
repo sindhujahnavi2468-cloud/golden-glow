@@ -163,6 +163,9 @@ footer{background:var(--ink)}.ft{display:grid;grid-template-columns:1.5fr 1fr 1f
 
 <script>
 const BIN='6b198ce59ae09061bba31dff';
+const BASE=location.pathname.replace(/\/build-your-quote\/?(index\.html)?$/,'').replace(/\/index\.html$/,'').replace(/\/$/,'');
+const QP=BASE+'/build-your-quote';
+const isQ=()=>location.pathname.replace(/\/+$/,'').replace(/\/index\.html$/,'')===QP;
 let D={site:{brand:'Golden Glow Productions',founder:'Founder Name',phone:'8184841884',email:'hello@goldenglow.in',ig:'https://www.instagram.com/goldenglow.productions/',yt:'https://youtube.com/@goldenglowproductions',city:'Hyderabad',logo:''},hero:'',frames:[],stories:[],films:[],intro:{},about:{},quote:{outstation:15,prices:{}}};
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* nav */
@@ -203,8 +206,8 @@ let st={a:{},sel:{},i:0,info:{}};
 const pages=()=>{const p=[{t:'d'}];ALL.forEach(e=>{if(e.q)p.push({t:'q',e});p.push({t:'s',e})});p.push({t:'f'});return p};
 const vis=()=>pages().filter(p=>p.t!=='s'||!p.e.q||st.a[p.e.id]==='y');
 function pu(p){try{history.pushState(null,'',p)}catch(e){}}
-function openQ(){$('qp').classList.add('open');document.body.style.overflow='hidden';st={a:{},sel:{},i:0,info:{}};rq();if(location.pathname.replace(/\/+$/,'')!=='/build-your-quote')pu('/build-your-quote')}
-function closeQ(){$('qp').classList.remove('open');document.body.style.overflow='';if(location.pathname.replace(/\/+$/,'')==='/build-your-quote')pu('/')}
+function openQ(){$('qp').classList.add('open');document.body.style.overflow='hidden';st={a:{},sel:{},i:0,info:{}};rq();if(!isQ())pu(QP)}
+function closeQ(){$('qp').classList.remove('open');document.body.style.overflow='';if(isQ())pu(BASE+'/')}
 function go(d){const v=vis();st.i=Math.max(0,Math.min(v.length-1,st.i+d));rq()}
 function rq(){const v=vis(),p=v[st.i];$('qbar').style.width=((st.i+1)/v.length*100)+'%';let h='';const back=st.i?'<button class="bk" onclick="go(-1)">← Previous step</button>':'';
 if(p.t==='d'){const f=(id,l,t,ph,hint)=>`<div><label>${l}</label><input id="${id}" type="${t||'text'}" placeholder="${ph||''}" value="${esc(st.info[id])}">${hint?`<small>${hint}</small>`:''}</div>`;
@@ -229,6 +232,6 @@ function sendQ(){const L=lines();if(!L.length){alert('Please select at least one
 const base=L.reduce((s,l)=>s+l.amt,0),pct=+D.quote.outstation||0,tot=Math.round(local()?base:base*(1+pct/100)),I=st.info;
 const m=`📸 *${D.site.brand} — New Quote Request*\n━━━━━━━━━━━━━━━━\n👤 *Client*\nName: ${I.n}\nPhone: ${I.ph}\nEmail: ${I.em||'-'}\nDate: ${I.dt}\nCity: ${I.ct} (${local()?'Local':'Outstation'})\n\n📋 *Selected*\n${L.map(l=>`• ${l.label}${l.q>1?' × '+l.q:''}`).join('\n')}\n━━━━━━━━━━━━━━━━\n💰 *Estimate (${local()?'Hyderabad':'Outstation'}): ₹${tot.toLocaleString('en-IN')}*\n📊 *If in Hyderabad:* ₹${tots().l.toLocaleString('en-IN')}\n📊 *If outside:* ₹${tots().o.toLocaleString('en-IN')}`;
 open('https://wa.me/91'+String(D.site.phone).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(m),'_blank')}
-function route(){const on=location.pathname.replace(/\/+$/,'')==='/build-your-quote'||location.hash==='#quote';if(on&&!$('qp').classList.contains('open'))openQ();else if(!on&&$('qp').classList.contains('open')){$('qp').classList.remove('open');document.body.style.overflow=''}}
+function route(){const on=isQ()||location.hash==='#quote';if(on&&!$('qp').classList.contains('open'))openQ();else if(!on&&$('qp').classList.contains('open')){$('qp').classList.remove('open');document.body.style.overflow=''}}
 addEventListener('load',route);addEventListener('popstate',route);
 </script></body></html>
