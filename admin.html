@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Golden Glow — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cormorant+SC:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#FBF8F2;--warm:#F4EDDF;--parch:#E9DFCB;--ink:#33281A;--gold:#A58C5E;--gold-l:#C9B48A;--grey:#7D7260;--rule:#E3D8C3;--red:#B0382B;--green:#4A7A5A}
+body{font-family:Montserrat,sans-serif;background:var(--warm);color:var(--ink);display:flex;min-height:100vh;font-size:13px}
+button,input,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
+#gate{position:fixed;inset:0;background:linear-gradient(135deg,#33281A,#1c1409);z-index:9999;display:flex;align-items:center;justify-content:center}
+#gate div{background:var(--cream);padding:48px 40px;width:360px;max-width:90vw;text-align:center;border-top:3px solid var(--gold)}
+#gate h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;margin-bottom:24px}
+#gate input{width:100%;padding:14px;border:1px solid var(--rule);background:var(--warm);margin-bottom:14px;outline:none}
+.side{width:230px;background:var(--ink);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;overflow-y:auto;z-index:50}
+.side .lg{padding:28px 24px;border-bottom:1px solid rgba(255,255,255,.1);font-family:'Cormorant SC',serif;font-size:20px;color:#FBF8F2;letter-spacing:.06em}
+.side .lg small{display:block;font:9px Montserrat;letter-spacing:2.5px;color:var(--gold-l);margin-top:4px;text-transform:uppercase}
+.side a{padding:13px 24px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(251,248,242,.6);cursor:pointer;border-left:2px solid transparent;text-decoration:none}
+.side a:hover{color:var(--gold-l)}.side a.on{color:#fff;border-color:var(--gold);background:rgba(165,140,94,.15)}
+.side .pv{margin-top:auto;border-top:1px solid rgba(255,255,255,.1)}
+.main{margin-left:230px;flex:1;min-width:0}
+.top{position:sticky;top:0;z-index:40;background:var(--cream);border-bottom:1px solid var(--rule);height:62px;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
+.top h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;font-weight:500}
+.dirty{font-size:10px;letter-spacing:1.5px;color:var(--red);text-transform:uppercase;margin-right:16px;display:none}
+.btn{background:var(--gold);color:#fff;border:none;padding:11px 26px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;font-weight:500}
+.btn:hover{background:var(--ink)}.btn:disabled{opacity:.5}
+.btn.s{background:none;color:var(--grey);border:1px solid var(--rule)}.btn.s:hover{color:var(--ink);border-color:var(--ink);background:none}
+.btn.d{background:none;color:var(--red);border:1px solid var(--rule)}.btn.d:hover{background:var(--red);color:#fff}
+.btn.m{padding:8px 14px;font-size:9px}
+.pg{padding:32px}.pg h1{font-family:'Cormorant SC',serif;font-size:30px;font-weight:600;margin-bottom:6px}.pg>p{color:var(--grey);line-height:1.7;margin-bottom:26px;max-width:680px}
+.card{background:var(--cream);border:1px solid var(--rule);padding:24px 28px;margin-bottom:20px}
+.card h4{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:500}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px}.fg .f{display:flex;flex-direction:column;gap:6px}.fg .full{grid-column:1/-1}
+label.l{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+input[type=text],input[type=number],input[type=url],textarea{width:100%;background:var(--warm);border:1px solid var(--rule);padding:11px 13px;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:140px;resize:vertical;line-height:1.7}
+.hint{font-size:11px;color:var(--grey);line-height:1.6;margin-top:6px}
+.slot{position:relative;background:var(--parch);border:1px dashed rgba(165,140,94,.5);aspect-ratio:2/3;overflow:hidden;cursor:pointer}
+.slot.w{aspect-ratio:16/9}.slot.sq{aspect-ratio:1}.slot.lo{aspect-ratio:3/1;max-width:360px;background:#3a2f20}
+.slot.lo img{object-fit:contain}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .lb{position:absolute;top:6px;left:8px;font-size:8px;letter-spacing:1.5px;color:var(--gold);background:rgba(251,248,242,.85);padding:2px 5px;z-index:2}
+.slot .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);transition:.2s}
+.slot:hover .ov{background:rgba(51,40,26,.6);color:#fff}.slot img+.lb+.ov{opacity:0}.slot:hover img+.lb+.ov{opacity:1}
+.slot .x{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;border:none;cursor:pointer;display:none;z-index:3}.slot:hover .x{display:block}
+.fr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.fr .t{background:#fff;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;padding:8px;color:var(--grey);font-size:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;max-width:620px}
+.row{display:flex;gap:16px;align-items:center;background:var(--cream);border:1px solid var(--rule);margin-bottom:12px;padding:12px}
+.row img{width:90px;height:90px;object-fit:cover;background:var(--parch);flex:none}.row .i{flex:1;min-width:0}
+.row .i small{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}.row .i b{display:block;font:italic 500 22px 'Cormorant Garamond',serif;margin:3px 0}
+.row .i span{display:block;font-size:11px;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pt{width:100%;border-collapse:collapse}.pt td{padding:9px 6px;border-bottom:1px solid var(--rule)}.pt td:last-child{width:170px}.pt input{text-align:right}
+.pt .df{color:var(--grey);font-size:11px;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(51,40,26,.7);z-index:5000;display:none;align-items:flex-start;justify-content:center;padding:30px 16px;overflow-y:auto}.modal.open{display:flex}
+.mb{background:var(--cream);padding:30px;max-width:680px;width:100%}.mb h2{font:italic 500 28px 'Cormorant Garamond',serif;margin-bottom:20px}
+.acts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.toast{position:fixed;bottom:28px;right:28px;background:var(--ink);color:#fff;padding:13px 22px;font-size:10px;letter-spacing:2px;text-transform:uppercase;z-index:9999;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:none}.toast.e{background:var(--red)}.toast.ok{background:var(--green)}
+@media(max-width:800px){body{display:block}.side{position:static;width:100%;flex-direction:row;overflow-x:auto}.side .lg,.side .pv{display:none}.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}.side a.on{border-bottom-color:var(--gold)}.main{margin:0}.pg{padding:18px}.fg{grid-template-columns:1fr}.row{flex-wrap:wrap}.top{padding:0 16px}.fr{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<div id="gate"><div><h2>Admin Access</h2><input type="password" id="pw" placeholder="Password" onkeydown="if(event.key==='Enter')login()"><button class="btn" style="width:100%" onclick="login()">Enter</button><p id="pe" style="color:var(--red);font-size:11px;margin-top:14px;display:none">Incorrect password</p></div></div>
+<aside class="side"><div class="lg">Golden Glow<small>Admin Panel</small></div><div id="nav"></div><a class="pv" href="index.html" target="_blank">↗ Preview Website</a></aside>
+<div class="main"><div class="top"><h3 id="tt"></h3><div><span class="dirty" id="dy">● Unsaved changes</span><button class="btn" id="sv" onclick="save()">Save &amp; Publish</button></div></div><div class="pg" id="pg"><p>Loading…</p></div></div>
+<div class="modal" id="md"><div class="mb" id="mb"></div></div><div class="toast" id="ts"></div>
+<script>
+const PASS='admin123',BIN='6b198ce59ae09061bba31dff',KEY='$2a$10$RjxthPmRs1dCJ7wC0eU1E.f8PvFhge/GSX0ls9nLNsCy0ABBHml5W',CLOUD='uxijfqmh',PRESET='golden_glow';
+const URL_='https://api.jsonbin.io/v3/b/'+BIN;
+const PR=[['Engagement',[['eng_cp','Candid Photography',15000],['eng_cv','Cinematic',15000],['eng_ep','Event Photography',10000],['eng_ev','Event Videography',10000]]],
+['Haldi, Sangeet or Cocktail',[['hsc_cp','Candid Photography',12000],['hsc_cv','Cinematic',15000],['hsc_ep','Event Photography',8000],['hsc_ev','Event Videography',8000]]],
+['Pellikuthuru / Pellikoduku',[['pk_ep','Event Photography',10000],['pk_ev','Event Videography',10000]]],
+['Wedding',[['wed_cp','Candid Photography',20000],['wed_cv','Cinematic',20000],['wed_ep','Event Photography',10000],['wed_ev','Event Videography',10000],['wed_dr','Drone',8000]]],
+['Reception',[['rec_cp','Candid Photography',15000],['rec_cv','Cinematic',15000],['rec_ep','Event Photography',10000],['rec_ev','Event Videography',10000]]],
+['Albums',[['alb_prem','Premium Album Box',20000],['alb_heir','Heirloom Album',30000],['alb_mini','Mini Book · Candid Portraits',8000]]],
+['Films',[['fil_reels','5 or 6 Reels',15000],['fil_high','Multiple Highlight Videos',15000],['fil_all','All Events Edited',10000]]]];
+const TABS=[['site','Site & Logo'],['hero','Hero Image'],['frames','Golden Moments'],['intro','Intro Images'],['about','About Images'],['stories','Love Stories'],['films','Films'],['prices','Quote Prices']];
+let S={},T=null,tab='site',dirty=false,ok=false;
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m,t=''){const e=$('ts');e.textContent=m;e.className='toast show '+t;clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='toast',3200)}
+function login(){if($('pw').value===PASS){sessionStorage.gg='1';$('gate').style.display='none'}else $('pe').style.display='block'}
+if(sessionStorage.gg)$('gate').style.display='none';
+/* path helpers: "T.x" edits the open modal object, anything else edits S */
+function loc(p){let k=p.split('.'),o=S;if(k[0]==='T'){o=T;k.shift()}return[o,k]}
+function get(p){const[o,k]=loc(p);return k.reduce((a,x)=>a==null?a:a[x],o)}
+function set(p,v){const[o,k]=loc(p);let c=o;k.slice(0,-1).forEach((x,i)=>{if(c[x]==null)c[x]=/^\d+$/.test(k[i+1])?[]:{};c=c[x]});c[k.at(-1)]=v;if(!p.startsWith('T.'))mark()}
+function mark(){dirty=true;$('dy').style.display='inline'}
+function bind(el){set(el.dataset.p,el.type==='number'&&el.value!==''?+el.value:el.value)}
+function inp(p,l,o={}){return `<div class="f ${o.full?'full':''}"><label class="l">${l}</label>${o.ta?`<textarea data-p="${p}" oninput="bind(this)" style="min-height:${o.h||140}px">${esc(get(p))}</textarea>`:`<input type="${o.t||'text'}" data-p="${p}" value="${esc(get(p))}" placeholder="${esc(o.ph||'')}" oninput="bind(this)">`}${o.hint?`<p class="hint">${o.hint}</p>`:''}</div>`}
+function slot(p,l,c=''){const u=get(p);return `<div class="slot ${c}" onclick="pick('${p}')">${u?`<img src="${esc(u)}" alt="">`:''}<span class="lb">${l}</span><div class="ov">${u?'Change':'+ Upload'}</div>${u?`<button class="x" onclick="event.stopPropagation();set('${p}',null);redraw()">✕</button>`:''}</div>`}
+/* upload */
+async function up(file,type='image'){if(file.size>(type==='video'?100:10)*1048576)throw new Error('File too large');const fd=new FormData();fd.append('file',file);fd.append('upload_preset',PRESET);const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/${type}/upload`,{method:'POST',body:fd});const j=await r.json();if(!j.secure_url)throw new Error(j.error?.message||'Upload failed');return j.secure_url}
+function chooser(accept,multi,cb){const i=document.createElement('input');i.type='file';i.accept=accept;i.multiple=!!multi;i.onchange=()=>i.files.length&&cb([...i.files]);i.click()}
+function pick(p){chooser('image/*',false,async([f])=>{toast('Uploading…');try{set(p,await up(f));redraw();toast('Uploaded','ok')}catch(e){toast(e.message,'e')}})}
+function redraw(){$('md').classList.contains('open')?modal():render()}
+/* nav/render */
+function nav(){$('nav').innerHTML=TABS.map(([k,l])=>`<a class="${k===tab?'on':''}" onclick="go('${k}')">${l}</a>`).join('')}
+function go(k){tab=k;render()}
+function render(){nav();$('tt').textContent=TABS.find(t=>t[0]===tab)[1];$('pg').innerHTML=R[tab]()}
+const hd=(h,p)=>`<h1>${h}</h1><p>${p}</p>`;
+const R={
+site:()=>hd('Site & Logo','Brand details appear across the whole website: nav, hero, footer, contact and WhatsApp links.')+`<div class="card"><h4>Logo</h4>${slot('site.logo','LOGO','lo')}<p class="hint">Transparent PNG works best. If no logo is set, the site shows the text "Golden Glow". It is used in the navbar, footer and story pages.</p></div><div class="card"><h4>Details</h4><div class="fg">${inp('site.brand','Brand name')}${inp('site.founder','Founder name')}${inp('site.phone','Phone / WhatsApp (10 digits)')}${inp('site.email','Email')}${inp('site.ig','Instagram URL')}${inp('site.yt','YouTube URL')}${inp('site.city','City')}</div></div>`,
+hero:()=>hd('Hero Image','The full-screen image at the very top of the homepage. Landscape, at least 1920 × 1080.')+`<div class="card" style="max-width:640px">${slot('hero','HERO','w')}</div>`,
+frames:()=>{S.frames=S.frames||[];const o=[0,1,2,3,4,5,6,'t',7,8,9,10,11,12,13];return hd('Golden Moments','The 14 photo collage in the homepage. Click a slot to upload. Portrait photos work best.')+`<div class="card"><div class="fr">${o.map(i=>i==='t'?'<div class="t">“Golden Moments” text<br>(fixed)</div>':slot('frames.'+i,String(i+1).padStart(2,'0'))).join('')}</div></div>`},
+intro:()=>sec('intro','Intro Images','Two side images beside the intro text. The mobile image shows on phones (falls back to the left image).'),
+about:()=>sec('about','About Images','Two side images beside the About text. The mobile image shows on phones (falls back to the left image).'),
+stories:()=>{const a=S.stories||[];return hd('Love Stories','Each story becomes a card in the Love Stories section and gets its own page. Add one per couple.')+`<button class="btn" style="margin-bottom:18px" onclick="openStory()">+ Add Story</button>`+(a.length?a.map((s,i)=>`<div class="row"><img src="${esc(s.cover)}" alt=""><div class="i"><small>${esc(s.tag||'Wedding')} · ${esc(s.location)}${s.year?' · '+esc(s.year):''}</small><b>${esc(s.name)}</b><span>${(s.gallery||[]).length} gallery photos</span></div><div class="a"><button class="btn s m" onclick="mv('stories',${i},-1)">↑</button><button class="btn s m" onclick="mv('stories',${i},1)">↓</button><button class="btn s m" onclick="openStory(${i})">Edit</button><button class="btn d m" onclick="del('stories',${i})">Delete</button></div></div>`).join(''):'<div class="card">No stories yet.</div>')},
+films:()=>{const a=S.films||[];return hd('Films','Videos in the Love in Motion section. Use a YouTube link or upload an MP4 (up to 100 MB).')+`<button class="btn" style="margin-bottom:18px" onclick="openFilm()">+ Add Film</button>`+(a.length?a.map((f,i)=>`<div class="row"><img src="${esc(f.poster||'')}" alt=""><div class="i"><small>Wedding Film</small><b>${esc(f.title)}</b><span>${esc(f.url)}</span></div><div class="a"><button class="btn s m" onclick="mv('films',${i},-1)">↑</button><button class="btn s m" onclick="mv('films',${i},1)">↓</button><button class="btn s m" onclick="openFilm(${i})">Edit</button><button class="btn d m" onclick="del('films',${i})">Remove</button></div></div>`).join(''):'<div class="card">No films yet.</div>')},
+prices:()=>{S.quote=S.quote||{};S.quote.prices=S.quote.prices||{};return hd('Quote Prices','These feed the “Build Your Quote” tool. Leave a field empty to use the default shown. Amounts are in ₹.')+`<div class="card"><h4>Outstation surcharge</h4><div class="fg">${inp('quote.outstation','Extra % for weddings outside Hyderabad',{t:'number'})}</div></div>`+PR.map(([t,it])=>`<div class="card"><h4>${t}</h4><table class="pt">${it.map(([k,l,d])=>`<tr><td>${l}</td><td class="df">default ₹${d.toLocaleString('en-IN')}</td><td><input type="number" min="0" placeholder="${d}" value="${S.quote.prices[k]??''}" oninput="pr('${k}',this.value)"></td></tr>`).join('')}</table></div>`).join('')+`<button class="btn s" onclick="if(confirm('Reset all prices to defaults?')){S.quote.prices={};mark();render()}">Reset all to defaults</button>`}};
+function sec(k,h,p){return hd(h,p)+`<div class="card"><div class="grid3">${slot(k+'.left','LEFT')}${slot(k+'.right','RIGHT')}${slot(k+'.mobile','MOBILE (optional)')}</div></div>`}
+function pr(k,v){S.quote.prices[k]=v===''?undefined:+v;if(v==='')delete S.quote.prices[k];mark()}
+function mv(a,i,d){const l=S[a],j=i+d;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];mark();render()}
+function del(a,i){if(!confirm('Remove "'+(S[a][i].name||S[a][i].title)+'"? This takes effect after you save.'))return;S[a].splice(i,1);mark();render()}
+/* modal editors */
+let mk='',mi=-1;
+function openStory(i=-1){mk='s';mi=i;T=i>=0?JSON.parse(JSON.stringify(S.stories[i])):{id:'s'+Date.now(),name:'',tag:'',location:'',year:'',cover:'',text:'',gallery:[]};T.gallery=T.gallery||[];modal();$('md').classList.add('open')}
+function openFilm(i=-1){mk='f';mi=i;T=i>=0?{...S.films[i]}:{id:'v'+Date.now(),title:'',url:'',poster:''};modal();$('md').classList.add('open')}
+function modal(){$('mb').innerHTML=mk==='s'?`<h2>${mi>=0?'Edit':'Add'} Story</h2><div class="fg">${inp('T.name','Couple names *',{full:1,ph:'Priya & Arjun'})}${inp('T.tag','Tag',{ph:'Winter Wedding'})}${inp('T.location','Location *',{ph:'Udaipur'})}${inp('T.year','Year',{ph:'2026'})}<div class="f full"><label class="l">Cover image *</label><div style="width:200px">${slot('T.cover','COVER','sq')}</div></div>${inp('T.text','Story text *',{full:1,ta:1,h:180,hint:'Line breaks are kept on the story page.'})}<div class="f full"><label class="l">Gallery (${T.gallery.length})</label><div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(100px,1fr))">${T.gallery.map((u,i)=>`<div class="slot sq"><img src="${esc(u)}" alt=""><button class="x" style="display:block" onclick="T.gallery.splice(${i},1);modal()">✕</button></div>`).join('')}</div><div class="acts" style="margin-top:10px"><button class="btn s m" onclick="addGal()">+ Upload photos</button></div></div></div><div class="acts"><button class="btn" onclick="saveStory()">Done</button><button class="btn s" onclick="closeM()">Cancel</button></div>`
+:`<h2>${mi>=0?'Edit':'Add'} Film</h2><div class="fg">${inp('T.title','Film title *',{full:1})}${inp('T.url','Video URL * (YouTube link or MP4)',{full:1})}<div class="f full"><button class="btn s m" style="align-self:flex-start" onclick="upVid()">Upload video file</button><p class="hint" id="vs">MP4 recommended, max 100 MB.</p></div><div class="f full"><label class="l">Poster image (for uploaded videos)</label><div style="width:260px">${slot('T.poster','POSTER','w')}</div></div></div><div class="acts"><button class="btn" onclick="saveFilm()">Done</button><button class="btn s" onclick="closeM()">Cancel</button></div>`}
+function closeM(){$('md').classList.remove('open');T=null}
+function addGal(){chooser('image/*',true,async fs=>{toast('Uploading '+fs.length+' photo(s)…');let n=0;for(const f of fs){try{T.gallery.push(await up(f));n++}catch(e){toast(e.message,'e')}}modal();toast(n+' uploaded','ok')})}
+function upVid(){chooser('video/*',false,async([f])=>{$('vs').textContent='Uploading video… please wait';try{T.url=await up(f,'video');modal();toast('Video uploaded','ok')}catch(e){$('vs').textContent='';toast(e.message,'e')}})}
+function saveStory(){if(!T.name?.trim()||!T.location?.trim()||!T.cover||!T.text?.trim()){toast('Name, location, cover and story text are required','e');return}S.stories=S.stories||[];mi>=0?S.stories[mi]=T:S.stories.push(T);mark();closeM();render()}
+function saveFilm(){if(!T.title?.trim()||!T.url?.trim()){toast('Title and video are required','e');return}S.films=S.films||[];mi>=0?S.films[mi]=T:S.films.push(T);mark();closeM();render()}
+$('md').addEventListener('mousedown',e=>{if(e.target===$('md'))closeM()});
+/* load / save */
+async function load(){try{const r=await fetch(URL_+'/latest?t='+Date.now(),{headers:{'X-Master-Key':KEY}});const j=await r.json();if(!r.ok)throw 0;S=j.record||{};ok=true}catch(e){toast('Could not load data — saving is disabled','e')}
+S.site={brand:'Golden Glow Productions',founder:'',phone:'',email:'',ig:'',yt:'',city:'Hyderabad',logo:'',...(S.site||{})};
+S.frames=S.frames||[];S.stories=S.stories||[];S.films=S.films||[];S.intro=S.intro||{};S.about=S.about||{};S.quote={outstation:15,...(S.quote||{}),prices:(S.quote&&S.quote.prices)||{}};render()}
+async function save(){if(!ok){toast('Data was not loaded — refresh first','e');return}$('sv').disabled=true;try{const r=await fetch(URL_,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':KEY,'X-Bin-Versioning':'false'},body:JSON.stringify(S)});if(!r.ok)throw 0;dirty=false;$('dy').style.display='none';toast('Saved & published','ok')}catch(e){toast('Save failed — try again','e')}$('sv').disabled=false}
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+load();
+</script></body></html>
