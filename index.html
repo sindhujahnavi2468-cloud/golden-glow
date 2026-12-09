@@ -38,7 +38,7 @@ h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:12px}
 .card:hover,.yn-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(38,48,42,.1);border-color:var(--gold-l)}
 .card.selected,.yn-card.selected{background:var(--sel);border-color:var(--gold);box-shadow:0 4px 24px rgba(184,145,63,.18)}
 .card.selected::after,.yn-card.selected::after{content:'✓';position:absolute;top:10px;right:12px;width:22px;height:22px;background:var(--gold);color:#fff;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:600}
-.ic{font-size:2.6rem;height:64px;display:flex;align-items:center}
+.ic{font-size:2.6rem;height:80px;display:flex;align-items:center}.ic img{width:80px;height:80px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.12));transition:var(--tr)}.card:hover .ic img,.yn-card:hover .ic img{transform:scale(1.05)}
 .cl{font-size:.82rem;font-weight:500;text-transform:uppercase;letter-spacing:.04em;text-align:center}
 .cp{font-family:var(--disp);font-size:1rem;color:var(--gold);font-weight:600;margin-top:-4px}
 .ctr{display:flex;align-items:center;gap:12px}
@@ -112,19 +112,22 @@ const CFG={cloud:'damqem9ja',preset:'goldenglow_quotes',wa:'918184841884',
   photos:[]};
 
 /* ===== PRICES (iKON Pro rates; * = my estimate, edit freely) ===== */
-const I=(id,l,p,ic,mx=1)=>({id,l,p,ic,mx});
-const team=(k,c,ci,ph,vd)=>[I(k+'c','Candid Photography',c,'📸',4),I(k+'ci','Cinematic Video',ci,'🎬',3),I(k+'p','Event Photography',ph,'🖼️',4),I(k+'v','Event Videography',vd,'🎥',4)];
+/* Items use Golden Glow's own deliverables and counts. Rates follow iKON Pro where one exists; the rest are estimates you can edit. */
+const I=(id,l,p,ic)=>({id,l,p,ic});
+const team=(k,c,ci,ph,vd,cl='1 Cinematic')=>[I(k+'c','1 Candid Photography',c,'📸'),I(k+'ci',cl,ci,'🎬'),I(k+'p','1 Event Photography',ph,'🖼️'),I(k+'v','1 Event Videography',vd,'🎥')];
 const EV=[
- {k:'w',n:'Wedding',h:'The Big Day',sub:'Your wedding day, the one that started it all.',items:[I('wc','Candid Photography',20000,'📸',4),I('wci','Cinematic Video',20000,'🎬',3),I('wp','Event Photography',10000,'🖼️',4),I('wv','Event Videography',10000,'🎥',4),I('wd','Drone',8000,'🚁',2)]},
+ {k:'w',n:'Wedding',h:'The Big Day',sub:'Your wedding day, the one that started it all.',items:[I('wc','2 Candid Photography',40000,'📸'),I('wci','1 Cinematic Video',20000,'🎬'),I('wp','1 Event Photography',10000,'🖼️'),I('wv','1 Event Videography',10000,'🎥'),I('wd','1 Drone',8000,'🚁')]},
  {k:'en',n:'Engagement',q:'Do You Have an Engagement?',items:team('en',15000,15000,10000,10000)},
  {k:'ha',n:'Haldi',q:'Do You Have a Haldi?',items:team('ha',12000,15000,8000,8000)},
- {k:'pk',n:'Pellikuthuru / Pellikoduku',q:'Do You Have a Pellikuthuru or Pellikoduku?',items:[I('pkp','Event Photography',10000,'🖼️',4),I('pkv','Event Videography',10000,'🎥',4)]},
+ {k:'pk',n:'Pellikuthuru / Pellikoduku',q:'Do You Have a Pellikuthuru or Pellikoduku?',items:[I('pkp','2 Event Photography',20000,'🖼️'),I('pkv','2 Event Videography',20000,'🎥')]},
  {k:'sa',n:'Sangeeth',q:'Do You Have a Sangeeth?',items:team('sa',15000,20000,10000,10000)},
- {k:'co',n:'Cocktail Party',q:'Cocktail Party?',items:team('co',15000,20000,10000,10000)},
- {k:'re',n:'Reception',q:'Do You Have a Reception?',items:team('re',15000,15000,10000,10000)},
- {k:'al',n:'Albums',q:'Would You Like Albums?',sub:'Each album has 100 to 110 sheets, timeless keepsakes for your family.',items:[I('alP','Premium Album',20000,'📖',6),I('alH','Heirloom Album',30000,'🎁',6),I('alM','Mini Book with Candid Portraits *',8000,'📔',4)]},
- {k:'ex',n:'Films & Extras',h:'Films & Extras',sub:'Optional finishing touches.',opt:1,items:[I('film','Films: 5 to 6 Reels + Highlights *',15000,'🎞️'),I('hd','Hard Drive Delivery *',5000,'💾')]}
+ {k:'co',n:'Cocktail',q:'Do You Have a Cocktail Party?',items:team('co',15000,20000,10000,10000)},
+ {k:'re',n:'Reception',q:'Do You Have a Reception?',items:team('re',15000,15000,10000,10000,'1 Cinematic Video')},
+ {k:'al',n:'Albums',q:'Would You Like Albums?',sub:'Each album has 100 to 110 sheets. Delivered within 50 to 60 days after your selection day.',items:[I('alP','2 Premium Album Boxes',40000,'📖'),I('alM','1 Mini Book with Candid Portraits',8000,'📔')]},
+ {k:'ex',n:'Films',h:'Films',sub:'5 or 6 reels, highlight videos and every event edited. All your images also come on a hard drive, included.',opt:1,items:[I('f1','5 or 6 Reels',5000,'🎞️'),I('f2','Multiple Highlight Videos',5000,'🎬'),I('f3','All Events Edited Videos',5000,'🎥')]}
 ];
+const ICON={'📸':'v1791195360/Candid_Photo_p1hdy4.png','🎬':'v1791194895/Candid_Video_msb2ji.png','🖼':'v1791194895/Traditional_Photo_vfxe4l.png','🎥':'v1791194894/Traditional_Video_t76vj6.png','🚁':'v1791194895/Drone_ophiax.png','📖':'v1791194896/album-candid-premium_kasnk4.png','📔':'v1791194896/album-heirloom_mqkt6o.png','🎞':'v1791194894/Cinematic_eztsyh.png','✅':'v1791194895/yes_jyqgbo.png','🚫':'v1791194894/no_x35obe.png'};
+const ico=e=>{const k=e.replace(/\uFE0F/g,'');return ICON[k]?`<img src="https://res.cloudinary.com/dho1zs3su/image/upload/${ICON[k]}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${k}'))">`:e};
 const ALL={};EV.forEach(e=>e.items.forEach(i=>{i.ev=e;ALL[i.id]=i}));
 const Q={},YES={};
 const fmt=n=>'₹'+n.toLocaleString('en-IN'), rs=n=>'Rs. '+n.toLocaleString('en-IN')+'/-';
@@ -147,9 +150,9 @@ panel('d',`<span class="lab">First, you two</span><h2>Who's getting married, whe
 <div class="fld"><label>Where is it happening? *</label><input id="iC" type="text" placeholder="City"><small>The city is enough</small></div>
 <div class="fld"><label>Email (optional)</label><input id="iE" type="email" placeholder="your@email.com"></div></div>`+nav('d'));
 EV.forEach(e=>{
-  if(e.q)panel(e.k+'?',`<span class="lab">Optional</span><h2>${e.q}</h2><div class="grid yn"><div class="yn-card" data-yn="${e.k}" data-v="1"><div class="ic">✅</div><span class="cl">Yes!</span></div><div class="yn-card" data-yn="${e.k}" data-v="0"><div class="ic">🚫</div><span class="cl">No</span></div></div>`+nav(e.k+'?'));
-  const cards=e.items.map(i=>`<div class="card" data-i="${i.id}"><div class="ic">${i.ic}</div><span class="cl">${i.l}</span><span class="cp">${fmt(i.p)}</span>${i.mx>1?`<div class="ctr"><button data-m="${i.id}" data-d="-1" aria-label="Fewer">−</button><b id="c-${i.id}">1</b><button data-m="${i.id}" data-d="1" aria-label="More">+</button></div>`:''}</div>`).join('');
-  panel(e.k,`<span class="lab">${e.opt?'Optional':e.q?e.n:'Required'}</span><h2>${e.h||e.n}</h2>${e.sub?`<p class="subh">${e.sub}</p>`:'<p class="subh">Pick what you need. Use + to add more team members.</p>'}<div class="grid">${cards}</div>`+nav(e.k,e.k==='ex'?'See My Quote →':'Next →'));
+  if(e.q)panel(e.k+'?',`<span class="lab">Optional</span><h2>${e.q}</h2><div class="grid yn"><div class="yn-card" data-yn="${e.k}" data-v="1"><div class="ic">${ico('✅')}</div><span class="cl">Yes!</span></div><div class="yn-card" data-yn="${e.k}" data-v="0"><div class="ic">${ico('🚫')}</div><span class="cl">No</span></div></div>`+nav(e.k+'?'));
+  const cards=e.items.map(i=>`<div class="card" data-i="${i.id}"><div class="ic">${ico(i.ic)}</div><span class="cl">${i.l}</span><span class="cp">${fmt(i.p)}</span></div>`).join('');
+  panel(e.k,`<span class="lab">${e.opt?'Optional':e.q?e.n:'Required'}</span><h2>${e.h||e.n}</h2>${e.sub?`<p class="subh">${e.sub}</p>`:'<p class="subh">Tap what you need. Quantities are exactly as in our packages.</p>'}<div class="grid">${cards}</div>`+nav(e.k,e.k==='ex'?'See My Quote →':'Next →'));
 });
 const fin=document.createElement('section');fin.className='fin';fin.dataset.s='final';
 fin.innerHTML=`<h2>Congratulations!</h2><p class="fp">Your estimated investment is:</p><p class="fv" id="fv">₹0</p>
@@ -195,9 +198,7 @@ function setQ(id,v){
 document.addEventListener('click',e=>{
   const t=e.target;
   if(t.closest('#start')){go('d');return}
-  const m=t.closest('[data-m]');
-  if(m){e.stopPropagation();const id=m.dataset.m,it=ALL[id],v=(Q[id]||0)+parseInt(m.dataset.d);
-    if(!Q[id]&&m.dataset.d==='1'){setQ(id,1)}else setQ(id,Math.max(0,Math.min(it.mx,v)));return}
+  
   const c=t.closest('.card');if(c){const id=c.dataset.i;setQ(id,Q[id]?0:1);return}
   const y=t.closest('.yn-card');
   if(y){const k=y.dataset.yn,on=y.dataset.v==='1';YES[k]=on;
@@ -236,7 +237,7 @@ async function makePDF(c){
   ctr('Documentary candid wedding photography  |  Hyderabad',88,'times',11,SAND,'italic');
   doc.setDrawColor(...GOLD);doc.setLineWidth(.4);doc.line(88,93,122,93);
   doc.setFont('times','italic');doc.setFontSize(10.5);doc.setTextColor(...CREAM);
-  doc.text(doc.splitTextToSize("A space where love is celebrated in all its forms: vibrant, diverse and beautifully unique. Through our lens we don't just document moments, we transform them into timeless memories filled with colour, depth and meaning.",150),105,101,{align:'center',lineHeightFactor:1.6});
+  doc.text(doc.splitTextToSize("I'm Chandu Goud, a documentary candid wedding photographer in Hyderabad with more than 8 years of experience. My style is unobtrusive and natural yet sophisticated. We capture all the important and lighthearted moments while you both have a magical time.",150),105,101,{align:'center',lineHeightFactor:1.6});
   const T=[[0,122,70,48],[70,122,42,48],[112,122,98,48],[0,170,52,56],[52,170,86,56],[138,170,72,56]];
   const im=await Promise.all(T.map((t,i)=>img(CFG.photos[i],Math.round(t[2]*8),Math.round(t[3]*8))));
   T.forEach((t,i)=>{if(im[i])doc.addImage(im[i],'JPEG',t[0]+.4,t[1]+.4,t[2]-.8,t[3]-.8);else{doc.setFillColor(...(i%2?[84,111,89]:[104,133,109]));doc.rect(t[0]+.4,t[1]+.4,t[2]-.8,t[3]-.8,'F')}});
@@ -250,7 +251,7 @@ async function makePDF(c){
   ctr('Your Events',y,'times',26,CREAM,'bold');y+=6;doc.setDrawColor(...GOLD);doc.line(88,y,122,y);y+=14;
   const room=h=>{if(y+h>275){doc.addPage();bg(SAGE);y=24}};
   EV.filter(e=>e.k!=='al'&&e.k!=='ex').forEach(e=>{
-    const lines=e.items.filter(i=>Q[i.id]).map(i=>Q[i.id]+' '+i.l);if(!lines.length)return;
+    const lines=e.items.filter(i=>Q[i.id]).map(i=>i.l);if(!lines.length)return;
     const sub=e.items.reduce((s,i)=>s+(Q[i.id]||0)*i.p,0),h=Math.max(lines.length*7,12)+8;room(h);
     doc.setFont('times','bold');doc.setFontSize(20);doc.setTextColor(...CREAM);doc.text(doc.splitTextToSize(e.n,70),18,y+4);
     doc.setFont('times','normal');doc.setFontSize(13);lines.forEach((l,k)=>doc.text(l,125,y+k*7,{align:'center'}));
@@ -261,12 +262,12 @@ async function makePDF(c){
   /* PAGE 3 albums & films */
   doc.addPage();bg(SAGE);y=28;
   ctr('Albums',y,'times',30,CREAM,'bold');y+=11;ctr('DELIVERABLES',y,'times',13,CREAM);y+=7;ctr('PHOTOS',y,'times',11,SAND);y+=8;
-  ['Delivery: 200 (+/-) high resolution post-processed images, also shared in lower resolution for social media.','Each album has 100 to 110 sheets.','All images delivered on a hard drive.','Delivery: within 50 to 60 days after your selection day.'].forEach(t=>{doc.splitTextToSize(t,150).forEach(l=>{ctr(l,y,'times',11.5,CREAM);y+=6});y+=1});
+  ['Delivery: 200 (+/-) high resolution post-processed images, also shared in lower resolution for social media.','2 premium Album Boxes','1 Mini Book with Candid Portraits','Each 100 to 110 sheets, multiple albums','We will also deliver all images on a hard drive.','Delivery schedule: all processed images within 50 to 60 days after your selection day.'].forEach(t=>{doc.splitTextToSize(t,150).forEach(l=>{ctr(l,y,'times',11.5,CREAM);y+=6});y+=1});
   y+=8;ctr('Films',y,'times',30,CREAM,'bold');y+=11;ctr('DELIVERABLES',y,'times',13,CREAM);y+=7;ctr('VIDEOS',y,'times',11,SAND);y+=8;
   ['5 or 6 Reels','Multiple highlight videos','All multiple events edited videos'].forEach(t=>{ctr(t,y,'times',12,CREAM);y+=7});
   const ex=[...EV.find(e=>e.k==='al').items,...EV.find(e=>e.k==='ex').items].filter(i=>Q[i.id]);
-  if(ex.length){y+=10;ctr('Your selected albums & extras',y,'times',16,GOLD,'italic');y+=9;
-    ex.forEach(i=>{doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...CREAM);doc.text(Q[i.id]+' x '+i.l.replace(' *',''),30,y);row(rs(i.p*Q[i.id]),y,180,'right');y+=8})}
+  if(ex.length){y+=10;ctr('Your selected albums & films',y,'times',16,GOLD,'italic');y+=9;
+    ex.forEach(i=>{doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...CREAM);doc.text(i.l,30,y);row(rs(i.p*Q[i.id]),y,180,'right');y+=8})}
   y+=8;doc.setFillColor(...DARK);doc.rect(25,y-7,160,14,'F');
   doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...CREAM);doc.text('TOTAL INVESTMENT',31,y+2);
   doc.setTextColor(...GOLD);doc.setFontSize(13);row(rs(c.total),y+2,179,'right');
