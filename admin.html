@@ -17,7 +17,8 @@ button,input,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
 .side a{padding:13px 24px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(251,248,242,.6);cursor:pointer;border-left:2px solid transparent;text-decoration:none}
 .side a:hover{color:var(--gold-l)}.side a.on{color:#fff;border-color:var(--gold);background:rgba(165,140,94,.15)}
 .side .pv{margin-top:auto;border-top:1px solid rgba(255,255,255,.1)}
-#nav{display:flex;flex-direction:column;padding:12px 0}#nav a{display:block}
+#nav{display:flex!important;flex-direction:column!important;gap:4px;padding:14px 0;width:100%}
+#nav a{display:block!important;width:100%;padding:14px 24px!important;line-height:1.3;white-space:nowrap}
 .main{margin-left:230px;flex:1;min-width:0}
 .top{position:sticky;top:0;z-index:40;background:var(--cream);border-bottom:1px solid var(--rule);height:62px;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
 .top h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;font-weight:500}
@@ -60,7 +61,7 @@ input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:140px;re
 @media(max-width:800px){body{display:block}.side{position:static;width:100%;flex-direction:row;overflow-x:auto}.side .lg,.side .pv{display:none}#nav{flex-direction:row;padding:0}.side a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}.side a.on{border-bottom-color:var(--gold)}.main{margin:0}.pg{padding:18px}.fg{grid-template-columns:1fr}.row{flex-wrap:wrap}.top{padding:0 16px}.fr{grid-template-columns:repeat(3,1fr)}}
 </style></head><body>
 <div id="gate"><div><h2>Admin Access</h2><input type="password" id="pw" placeholder="Password" onkeydown="if(event.key==='Enter')login()"><button class="btn" style="width:100%" onclick="login()">Enter</button><p id="pe" style="color:var(--red);font-size:11px;margin-top:14px;display:none">Incorrect password</p></div></div>
-<aside class="side"><div class="lg">Golden Glow<small>Admin Panel</small></div><div id="nav"></div><a class="pv" href="index.html" target="_blank">↗ Preview Website</a></aside>
+<aside class="side"><div class="lg">Golden Glow<small>Admin Panel · v2</small></div><div id="nav"></div><a class="pv" href="index.html" target="_blank">↗ Preview Website</a></aside>
 <div class="main"><div class="top"><h3 id="tt"></h3><div><span class="dirty" id="dy">● Unsaved changes</span><button class="btn" id="sv" onclick="save()">Save &amp; Publish</button></div></div><div class="pg" id="pg"><p>Loading…</p></div></div>
 <div class="modal" id="md"><div class="mb" id="mb"></div></div><div class="toast" id="ts"></div>
 <script>
