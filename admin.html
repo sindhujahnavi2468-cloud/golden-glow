@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Golden Glow Productions</title>
 <meta name="description" content="Golden Glow Productions — raw, real, soulful wedding photography and films in Hyderabad. Travel worldwide.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Cormorant+SC:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Cormorant+SC:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--cream:#FBF8F2;--warm:#F4EDDF;--parch:#DCCBAE;--ink:#33281A;--gold:#A58C5E;--gold-l:#C9B48A;--grey:#7D7260;--rule:#E3D8C3}
@@ -83,6 +83,9 @@ footer{background:var(--ink)}.ft{display:grid;grid-template-columns:1.5fr 1fr 1f
 .fb{border-top:1px solid rgba(255,255,255,.08);padding:20px 60px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:1px;color:rgba(251,248,242,.3)}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.rv.v{opacity:1;transform:none}
 /* QUOTE */
+#qp,#qp button,#qp input{font-family:'Jost',sans-serif}
+#qp .qw h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0}.cmp>div{border:1.5px solid var(--rule);background:#fff;padding:22px 14px;text-align:center}.cmp>div.on{border-color:var(--gold);background:#FBF4E4}.cmp span{display:block;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#7b6638;margin-bottom:8px}.cmp b{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(24px,4vw,34px);color:var(--ink)}
 #qp{position:fixed;inset:0;background:var(--cream);z-index:2000;overflow-y:auto;display:none}#qp.open{display:block}
 .qh{position:sticky;top:0;background:rgba(251,248,242,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;z-index:5}
 .qh .logo{color:var(--ink);font-size:26px}.qx{background:none;border:none;font:10px Montserrat;letter-spacing:3px;text-transform:uppercase;color:var(--gold);cursor:pointer}
@@ -191,7 +194,7 @@ const ICON={cp:'195360/Candid_Photo_p1hdy4.png',cv:'194895/Candid_Video_msb2ji.p
 const ic=k=>IC+ICON[k];
 const LBL={cp:'Candid Photography',cv:'Cinematic',ep:'Event Photography',ev:'Event Videography',dr:'Drone'};
 const EV=[['eng','Engagement','Do you have an Engagement?',{cp:15000,cv:15000,ep:10000,ev:10000}],['hsc','Haldi, Sangeet or Cocktail','Do you have a Haldi, Sangeet or Cocktail?',{cp:12000,cv:15000,ep:8000,ev:8000}],['pk','Pellikuthuru / Pellikoduku','Do you have a Pellikuthuru or Pellikoduku?',{ep:10000,ev:10000}],['wed','Wedding','',{cp:20000,cv:20000,ep:10000,ev:10000,dr:8000}],['rec','Reception','Do you have a Reception?',{cp:15000,cv:15000,ep:10000,ev:10000}]]
-.map(([id,t,q,p])=>({id,t,q,items:Object.keys(p).map(c=>({k:id+'_'+c,l:LBL[c],i:c,p:p[c]}))}));
+.map(([id,t,q,p])=>({id,t,q,items:Object.keys(p).map(c=>({k:id+'_'+c,l:LBL[c],i:c,p:p[c],c:1}))}));
 const ALB={id:'alb',t:'Albums',q:'Would you like Albums?',sub:'200(+/-) high-resolution edited images, a social-media set, and everything delivered on a hard drive. Delivery within 50–60 days of your selection.',items:[{k:'alb_prem',l:'Premium Album Box',d:'100 to 110 sheets',i:'ap',p:20000,c:1},{k:'alb_heir',l:'Heirloom Album',d:'100 to 110 sheets',i:'ah',p:30000,c:1},{k:'alb_mini',l:'Mini Book · Candid Portraits',d:'Compact keepsake',i:'ap',p:8000,c:1}]};
 const FIL={id:'fil',t:'Films',q:'Would you like Films?',sub:'Every event, edited and delivered in full.',items:[{k:'fil_reels',l:'5 or 6 Reels',d:'Made for social',i:'cv',p:15000},{k:'fil_high',l:'Multiple Highlight Videos',d:'The best of each event',i:'cv',p:15000},{k:'fil_all',l:'All Events Edited',d:'Every event, fully edited',i:'ev',p:10000}]};
 const ALL=[...EV,ALB,FIL];
@@ -199,27 +202,33 @@ const price=i=>{const p=D.quote.prices&&D.quote.prices[i.k];return p!=null&&p!==
 let st={a:{},sel:{},i:0,info:{}};
 const pages=()=>{const p=[{t:'d'}];ALL.forEach(e=>{if(e.q)p.push({t:'q',e});p.push({t:'s',e})});p.push({t:'f'});return p};
 const vis=()=>pages().filter(p=>p.t!=='s'||!p.e.q||st.a[p.e.id]==='y');
-function openQ(){$('qp').classList.add('open');document.body.style.overflow='hidden';st={a:{},sel:{},i:0,info:{}};rq()}
-function closeQ(){$('qp').classList.remove('open');document.body.style.overflow=''}
+function pu(p){try{history.pushState(null,'',p)}catch(e){}}
+function openQ(){$('qp').classList.add('open');document.body.style.overflow='hidden';st={a:{},sel:{},i:0,info:{}};rq();if(location.pathname.replace(/\/+$/,'')!=='/build-your-quote')pu('/build-your-quote')}
+function closeQ(){$('qp').classList.remove('open');document.body.style.overflow='';if(location.pathname.replace(/\/+$/,'')==='/build-your-quote')pu('/')}
 function go(d){const v=vis();st.i=Math.max(0,Math.min(v.length-1,st.i+d));rq()}
 function rq(){const v=vis(),p=v[st.i];$('qbar').style.width=((st.i+1)/v.length*100)+'%';let h='';const back=st.i?'<button class="bk" onclick="go(-1)">← Previous step</button>':'';
 if(p.t==='d'){const f=(id,l,t,ph,hint)=>`<div><label>${l}</label><input id="${id}" type="${t||'text'}" placeholder="${ph||''}" value="${esc(st.info[id])}">${hint?`<small>${hint}</small>`:''}</div>`;
-h=`<span class="qk">First, you two</span><h1>Who's getting married, when, and where?</h1><p class="sub">Four quick things. Everything after this is about your wedding.</p><div class="qf">${f('n','Your names *','text','Both of you is perfect')}${f('ph','WhatsApp number *','tel','Your number','This is where your plan lands')}${f('dt','Wedding date *','date')}${f('ct','City *','text','e.g. Hyderabad','Tell us where the celebration is')}${f('em','Email (optional)','email','your@email.com')}</div><p class="err" id="er"></p><div class="nv"><button class="nx" onclick="nd()">Next →</button><button class="bk" onclick="closeQ()">Cancel</button></div>`}
+h=`<span class="qk">First, you two</span><h1>Who's getting married, when, and where?</h1><p class="sub">Four quick things. Everything after this is about your wedding.</p><div class="qf">${locPick()}${f('n','Your names *','text','Both of you is perfect')}${f('ph','WhatsApp number *','tel','Your number','This is where your plan lands')}${f('dt','Wedding date *','date')}${st.info.loc==='o'?f('ct','City *','text','e.g. Mumbai','Tell us which city'):''}${f('em','Email (optional)','email','your@email.com')}</div><p class="err" id="er"></p><div class="nv"><button class="nx" onclick="nd()">Next →</button><button class="bk" onclick="closeQ()">Cancel</button></div>`}
 else if(p.t==='q'){const e=p.e;h=`<span class="qk">${e.t}</span><h1>${e.q}</h1>${e.sub?`<p class="sub">${e.sub}</p>`:'<p class="sub">Optional — skip it if it doesn\'t apply.</p>'}<div class="cg two"><div class="cd ${st.a[e.id]==='y'?'on':''}" onclick="ya('${e.id}','y')"><img src="${ic('yes')}" alt=""><span class="n">Yes!</span></div><div class="cd ${st.a[e.id]==='n'?'on':''}" onclick="ya('${e.id}','n')"><img src="${ic('no')}" alt=""><span class="n">No</span></div></div><div class="nv">${back}</div>`}
 else if(p.t==='s'){const e=p.e;h=`<span class="qk">${e.t}</span><h1>${e.id==='wed'?'The Big Day':e.id==='alb'?'Pick your albums':e.id==='fil'?'Pick your films':e.t}</h1><p class="sub">${e.sub||(e.id==='wed'?'Your wedding day — the one that started it all.':'Choose everything you\'d like covered.')}</p><div class="cg">${e.items.map(i=>{const s=st.sel[i.k];return `<div class="cd ${s?'on':''}" onclick="tg('${i.k}')"><img src="${ic(i.i)}" alt=""><span class="n">${i.l}</span>${i.d?`<span class="d">${i.d}</span>`:''}${i.c?`<div class="ctr" onclick="event.stopPropagation()"><button onclick="ct('${i.k}',-1)">−</button><b>${s?s.q:1}</b><button onclick="ct('${i.k}',1)">+</button></div>`:''}</div>`}).join('')}</div><p class="err" id="er"></p><div class="nv"><button class="nx" onclick="ns('${e.id}')">${st.i===vis().length-2?'See My Quote →':'Next →'}</button>${back}</div>`}
-else{const it=lines();h=`<span class="qk">All set</span><h1>Congratulations!</h1><p class="sub">Here's everything you picked. Send it to us on WhatsApp and we'll come back with your personalised quote.</p><div class="sm">${it.map(l=>`<div><span>${esc(l.label)}</span><span>${l.q>1?'× '+l.q:''}</span></div>`).join('')||'<div><span>Nothing selected yet</span></div>'}</div><p class="note">Your final quote is confirmed by our team and depends on dates, locations and team availability.</p><div class="nv"><button class="nx" onclick="sendQ()">Send Quote on WhatsApp ✓</button>${back}</div>`}
+else{const it=lines();h=`<span class="qk">All set</span><h1>Congratulations!</h1><p class="sub">Here's everything you picked. Send it to us on WhatsApp and we'll come back with your personalised quote.</p><div class="sm">${it.map(l=>`<div><span>${esc(l.label)}</span><span>${l.q>1?'× '+l.q:''}</span></div>`).join('')||'<div><span>Nothing selected yet</span></div>'}</div>${cmp()}<p class="note">Your final quote is confirmed by our team and depends on dates, locations and team availability.</p><div class="nv"><button class="nx" onclick="sendQ()">Send Quote on WhatsApp ✓</button>${back}</div>`}
 $('qc').innerHTML=`<div class="qw">${h}</div>`;$('qp').scrollTop=0}
 function ya(id,v){st.a[id]=v;if(v==='n')Object.keys(st.sel).forEach(k=>k.startsWith(id+'_')&&delete st.sel[k]);rq();setTimeout(()=>go(1),220)}
 const find=k=>ALL.flatMap(e=>e.items).find(i=>i.k===k);
 function tg(k){if(st.sel[k])delete st.sel[k];else st.sel[k]={q:1};rq()}
 function ct(k,d){const s=st.sel[k]||(st.sel[k]={q:0});s.q+=d;if(s.q<1)delete st.sel[k];rq()}
 function ns(id){const e=ALL.find(x=>x.id===id);if(!e.items.some(i=>st.sel[i.k])){$('er').textContent='Please choose at least one option to continue.';return}go(1)}
-function nd(){const g=id=>$(id).value.trim();['n','ph','dt','ct','em'].forEach(id=>st.info[id]=g(id));if(!st.info.n||!st.info.ph||!st.info.dt||!st.info.ct){$('er').textContent='Please fill in your names, WhatsApp number, date and city.';return}go(1)}
-const local=()=>/hyderabad|secunderabad|cyberabad/i.test(st.info.ct||'');
+function nd(){['n','ph','dt','ct','em'].forEach(id=>{if($(id))st.info[id]=$(id).value.trim()});if(!st.info.loc){$('er').textContent='Please choose where your wedding is.';return}if(st.info.loc==='l')st.info.ct='Hyderabad';if(!st.info.n||!st.info.ph||!st.info.dt||!st.info.ct){$('er').textContent='Please fill in your names, WhatsApp number, date and city.';return}go(1)}
+function locPick(){const c=st.info.loc;return `<div style="grid-column:1/-1"><label>Where is your wedding? *</label><div class="cg two" style="margin:12px 0 0"><div class="cd ${c==='l'?'on':''}" onclick="sl('l')"><span class="n">Hyderabad</span><span class="d">incl. Secunderabad</span></div><div class="cd ${c==='o'?'on':''}" onclick="sl('o')"><span class="n">Outside Hyderabad</span></div></div></div>`}
+function sl(v){['n','ph','dt','ct','em'].forEach(id=>{if($(id))st.info[id]=$(id).value});st.info.loc=v;rq()}
+function tots(){const b=lines().reduce((s,l)=>s+l.amt,0),pct=+D.quote.outstation||0;return{l:b,o:Math.round(b*(1+pct/100))}}
+function cmp(){const t=tots(),L=st.info.loc!=='o',f=n=>'₹'+n.toLocaleString('en-IN');return `<div class="cmp"><div class="${L?'on':''}"><span>In Hyderabad${L?' · your choice':''}</span><b>${f(t.l)}</b></div><div class="${L?'':'on'}"><span>Outside Hyderabad${L?'':' · your choice'}</span><b>${f(t.o)}</b></div></div>`}
+const local=()=>st.info.loc!=='o';
 function lines(){return ALL.flatMap(e=>e.items.filter(i=>st.sel[i.k]).map(i=>({label:(e.id==='alb'||e.id==='fil'?e.t:e.t)+' · '+i.l,q:st.sel[i.k].q,amt:price(i)*st.sel[i.k].q})))}
 function sendQ(){const L=lines();if(!L.length){alert('Please select at least one service.');return}
 const base=L.reduce((s,l)=>s+l.amt,0),pct=+D.quote.outstation||0,tot=Math.round(local()?base:base*(1+pct/100)),I=st.info;
-const m=`📸 *${D.site.brand} — New Quote Request*\n━━━━━━━━━━━━━━━━\n👤 *Client*\nName: ${I.n}\nPhone: ${I.ph}\nEmail: ${I.em||'-'}\nDate: ${I.dt}\nCity: ${I.ct} (${local()?'Local':'Outstation'})\n\n📋 *Selected*\n${L.map(l=>`• ${l.label}${l.q>1?' × '+l.q:''}`).join('\n')}\n━━━━━━━━━━━━━━━━\n💰 *Internal estimate: ₹${tot.toLocaleString('en-IN')}*`;
+const m=`📸 *${D.site.brand} — New Quote Request*\n━━━━━━━━━━━━━━━━\n👤 *Client*\nName: ${I.n}\nPhone: ${I.ph}\nEmail: ${I.em||'-'}\nDate: ${I.dt}\nCity: ${I.ct} (${local()?'Local':'Outstation'})\n\n📋 *Selected*\n${L.map(l=>`• ${l.label}${l.q>1?' × '+l.q:''}`).join('\n')}\n━━━━━━━━━━━━━━━━\n💰 *Estimate (${local()?'Hyderabad':'Outstation'}): ₹${tot.toLocaleString('en-IN')}*\n📊 *If in Hyderabad:* ₹${tots().l.toLocaleString('en-IN')}\n📊 *If outside:* ₹${tots().o.toLocaleString('en-IN')}`;
 open('https://wa.me/91'+String(D.site.phone).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(m),'_blank')}
-if(location.hash==='#quote')addEventListener('load',openQ);
+function route(){const on=location.pathname.replace(/\/+$/,'')==='/build-your-quote'||location.hash==='#quote';if(on&&!$('qp').classList.contains('open'))openQ();else if(!on&&$('qp').classList.contains('open')){$('qp').classList.remove('open');document.body.style.overflow=''}}
+addEventListener('load',route);addEventListener('popstate',route);
 </script></body></html>
