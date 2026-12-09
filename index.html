@@ -163,6 +163,8 @@ footer{background:var(--ink)}.ft{display:grid;grid-template-columns:1.5fr 1fr 1f
 
 <script>
 const BIN='6b198ce59ae09061bba31dff';
+const ROOT=location.pathname.startsWith('/golden-glow/')?'/golden-glow/':'/';
+const slug=s=>String(s.slug||s.name||s.id).toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const BASE=location.pathname.replace(/\/build-your-quote\/?(index\.html)?$/,'').replace(/\/index\.html$/,'').replace(/\/$/,'');
 const QP=BASE+'/build-your-quote';
 const isQ=()=>location.pathname.replace(/\/+$/,'').replace(/\/index\.html$/,'')===QP;
@@ -182,7 +184,7 @@ if(D.hero)$('hbg').style.backgroundImage=`url('${D.hero}')`;
 ['intro','about'].forEach(k=>{const o=D[k]||{};['Left','Right'].forEach(side=>{const e=$(k+side);if(o[side.toLowerCase()])e.src=o[side.toLowerCase()];else e.style.visibility='hidden'});const m=$(k+'Mobile');const u=o.mobile||o.left;if(u)m.src=u;else m.remove()});
 const slots=[0,1,2,3,4,5,6,'t',7,8,9,10,11,12,13];
 $('mg').innerHTML=slots.map(i=>i==='t'?'<div class="mt"><p class="s">some of the most</p><p class="b">&ldquo;Frames<br>of Forever&rdquo;</p><p class="u">wedding images</p></div>':(D.frames&&D.frames[i]?`<div class="mc2 f"><img src="${esc(D.frames[i])}" alt="" loading="lazy"></div>`:'<div class="mc2"><b>Golden Glow</b></div>')).join('');
-$('sg').innerHTML=(D.stories||[]).map(s=>`<a class="sc2" href="stories/story.html?id=${esc(s.id)}"><img src="${esc(s.cover)}" alt="${esc(s.name)}" loading="lazy"><div class="so"><p class="sd">${esc(s.tag)} &nbsp;&middot;&nbsp; ${esc(s.location)}</p><h3 class="sn">${esc(s.name)}</h3><p class="sa">View Story</p></div></a>`).join('')||'<p class="si">Stories coming soon.</p>';
+$('sg').innerHTML=(D.stories||[]).map(s=>`<a class="sc2" href="${BASE}/stories/story.html?id=${esc(s.id)}"><img src="${esc(s.cover)}" alt="${esc(s.name)}" loading="lazy"><div class="so"><p class="sd">${esc(s.tag)} &nbsp;&middot;&nbsp; ${esc(s.location)}</p><h3 class="sn">${esc(s.name)}</h3><p class="sa">View Story</p></div></a>`).join('')||'<p class="si">Stories coming soon.</p>';
 const yid=u=>(String(u).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)||[])[1];const pl='<div class="pc"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>';
 $('vg').innerHTML=(D.films||[]).map((f,i)=>{const y=yid(f.url);return `<div class="vw" id="v${i}">${y?`<div class="pb" style="background-image:url(https://img.youtube.com/vi/${y}/hqdefault.jpg)" onclick="this.parentNode.innerHTML='<iframe src=&quot;https://www.youtube.com/embed/${y}?autoplay=1&quot; allow=&quot;autoplay;fullscreen&quot; allowfullscreen></iframe>'">${pl}</div>`:`<video preload="none" playsinline poster="${esc(f.poster||'')}"><source src="${esc(f.url)}" type="video/mp4"></video><div class="pb" style="background:rgba(40,28,12,.2)" onclick="const v=this.parentNode.querySelector('video');this.remove();v.controls=true;v.play()">${pl}</div>`}<div class="vl">${esc(f.title)}</div></div>`}).join('')}
 fetch('https://api.jsonbin.io/v3/b/'+BIN+'/latest?t='+Date.now()).then(r=>r.json()).then(j=>{const r=j.record||{};D={...D,...r,site:{...D.site,...(r.site||{})},quote:{...D.quote,...(r.quote||{}),prices:{...(r.quote&&r.quote.prices)}}};apply()}).catch(()=>apply());apply();
