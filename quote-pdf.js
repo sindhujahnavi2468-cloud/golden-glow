@@ -85,7 +85,8 @@ window.sendQ=async function(){
     const cv=await html2canvas(root,{scale:sc,useCORS:true,backgroundColor:'#5A7058',logging:false});
     const pdf=new window.jspdf.jsPDF({unit:'pt',format:[W,H],orientation:'p',compress:true});
     pdf.addImage(cv.toDataURL('image/jpeg',.82),'JPEG',0,0,W,H);
-    const slug=String(I.n||'quote').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)||'quote';
+    const nw=new Date(),p2=n=>String(n).padStart(2,'0'),mon=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'][nw.getMonth()];
+    const slug=(String(I.n||'quote').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)||'quote')+'-'+nw.getDate()+mon+'-'+p2(nw.getHours())+p2(nw.getMinutes());
     const fd=new FormData();fd.append('file',pdf.output('blob'),slug+'.pdf');fd.append('upload_preset',PRESET);
 
     const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/auto/upload`,{method:'POST',body:fd}),j=await r.json();
