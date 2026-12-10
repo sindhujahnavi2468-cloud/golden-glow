@@ -6,6 +6,8 @@
 const CLOUD='uxijfqmh',PRESET='golden_quotes';
 const WA=()=>{const n=String(D.site.phone||'').replace(/\D/g,'').slice(-10);return n.length===10?n:'8184841884'};
 const LIB=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+/* pretty link: yoursite/?q=name-abc123  ->  opens the PDF */
+(function(){const q=new URLSearchParams(location.search).get('q');if(q&&/^[\w-]+$/.test(q)){document.documentElement.style.visibility='hidden';location.replace('https://res.cloudinary.com/'+CLOUD+'/image/upload/quotes/'+q+'.pdf')}})();
 const LB={cp:'Candid Photography',cv:'Cinematic Video',ep:'Event Photography',ev:'Event Videography',dr:'Drone'};
 const loadJS=u=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+u+'"]'))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('Could not load '+u));document.head.appendChild(s)});
 
@@ -84,9 +86,13 @@ window.sendQ=async function(){
     const pdf=new window.jspdf.jsPDF({unit:'pt',format:[W,H],orientation:'p',compress:true});
     pdf.addImage(cv.toDataURL('image/jpeg',.82),'JPEG',0,0,W,H);
     const fd=new FormData();fd.append('file',pdf.output('blob'),'Golden-Glow-Quote.pdf');fd.append('upload_preset',PRESET);
+    const slug=(String(I.n||'quote').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)||'quote')+'-'+Math.random().toString(36).slice(2,8);
+    fd.append('public_id','quotes/'+slug);
     const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/auto/upload`,{method:'POST',body:fd}),j=await r.json();
     if(!j.secure_url)throw new Error((j.error&&j.error.message)||'Upload failed');
-    const msg=`📄 *New Quote Request* - ${I.n}\n${j.secure_url}`;
+    const pid=j.public_id||'',site=location.origin+(location.pathname.startsWith('/golden-glow/')?'/golden-glow/':'/');
+    const link=pid.indexOf('quotes/')===0?site+'?q='+pid.slice(7):j.secure_url;
+    const msg=`📄 *New Quote Request* - ${I.n}\n${link}`;
     const url='https://wa.me/91'+WA()+'?text='+encodeURIComponent(msg);
     w?w.location.href=url:location.href=url;
   }catch(e){if(w)w.close();alert('Sorry, we could not create your quote PDF. '+e.message)}
