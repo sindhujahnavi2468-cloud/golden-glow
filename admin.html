@@ -126,7 +126,7 @@ function saveFilm(){if(!T.title?.trim()||!T.url?.trim()){toast('Title and video 
 $('md').addEventListener('mousedown',e=>{if(e.target===$('md'))closeM()});
 /* load / save */
 async function load(){try{const r=await fetch(URL_+'/latest?t='+Date.now(),{headers:{'X-Master-Key':KEY}});const j=await r.json();if(!r.ok)throw 0;S=j.record||{};ok=true}catch(e){toast('Could not load data — saving is disabled','e')}
-S.site={brand:'Golden Glow Productions',founder:'',phone:'',email:'',ig:'',yt:'',city:'Hyderabad',logo:'',...(S.site||{})};
+const DS={brand:'Golden Glow Productions',founder:'',phone:'8184841884',email:'hello@goldenglow.in',ig:'https://www.instagram.com/goldenglow.productions/',yt:'https://youtube.com/@goldenglowproductions',city:'Hyderabad',logo:''};const SV=S.site||{};S.site={...DS};for(const k in SV)if(SV[k]!==''&&SV[k]!=null)S.site[k]=SV[k];
 S.frames=S.frames||[];S.stories=S.stories||[];S.films=S.films||[];S.intro=S.intro||{};S.about=S.about||{};S.quote={outstation:15,...(S.quote||{}),prices:(S.quote&&S.quote.prices)||{}};render()}
 async function save(){if(!ok){toast('Data was not loaded — refresh first','e');return}$('sv').disabled=true;try{const r=await fetch(URL_,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':KEY,'X-Bin-Versioning':'false'},body:JSON.stringify(S)});if(!r.ok)throw 0;dirty=false;$('dy').style.display='none';toast('Saved & published','ok')}catch(e){toast('Save failed — try again','e')}$('sv').disabled=false}
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
