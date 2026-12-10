@@ -86,12 +86,12 @@ window.sendQ=async function(){
     const pdf=new window.jspdf.jsPDF({unit:'pt',format:[W,H],orientation:'p',compress:true});
     pdf.addImage(cv.toDataURL('image/jpeg',.82),'JPEG',0,0,W,H);
     const fd=new FormData();fd.append('file',pdf.output('blob'),'Golden-Glow-Quote.pdf');fd.append('upload_preset',PRESET);
-    const slug=(String(I.n||'quote').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)||'quote')+'-'+Math.random().toString(36).slice(2,8);
+    const slug=(String(I.n||'quote').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)||'quote')+'-'+Math.random().toString(36).slice(2,6);
     fd.append('public_id','quotes/'+slug);
     const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/auto/upload`,{method:'POST',body:fd}),j=await r.json();
     if(!j.secure_url)throw new Error((j.error&&j.error.message)||'Upload failed');
     const pid=j.public_id||'',site=location.origin+(location.pathname.startsWith('/golden-glow/')?'/golden-glow/':'/');
-    const link=pid.indexOf('quotes/')===0?site+'?q='+pid.slice(7):j.secure_url;
+    const link=pid.indexOf('quotes/')===0?site+'quote/'+pid.slice(7):j.secure_url;
     const msg=`📄 *New Quote Request* - ${I.n}\n${link}`;
     const url='https://wa.me/91'+WA()+'?text='+encodeURIComponent(msg);
     w?w.location.href=url:location.href=url;
