@@ -236,4 +236,4 @@ const m=`📸 *${D.site.brand} — New Quote Request*\n━━━━━━━━�
 open('https://wa.me/91'+String(D.site.phone).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(m),'_blank')}
 function route(){const on=isQ()||location.hash==='#quote';if(on&&!$('qp').classList.contains('open'))openQ();else if(!on&&$('qp').classList.contains('open')){$('qp').classList.remove('open');document.body.style.overflow=''}}
 addEventListener('load',route);addEventListener('popstate',route);
-</script></body></html>
+</script><script src="quote-pdf.js"></script></body></html>
