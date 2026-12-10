@@ -4,6 +4,7 @@
    It replaces the old sendQ() (the long WhatsApp text). */
 (function(){
 const CLOUD='uxijfqmh',PRESET='golden_quotes';
+const WA=()=>{const n=String(D.site.phone||'').replace(/\D/g,'').slice(-10);return n.length===10?n:'8184841884'};
 const LIB=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
 const LB={cp:'Candid Photography',cv:'Cinematic Video',ep:'Event Photography',ev:'Event Videography',dr:'Drone'};
 const loadJS=u=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+u+'"]'))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('Could not load '+u));document.head.appendChild(s)});
@@ -41,7 +42,7 @@ const donut=(n,t,s)=>{const C=2*Math.PI*36,d=n/100*C;return `<div><svg viewBox="
 function html(tot,I){
   const im=(D.pdf&&D.pdf.imgs)||[],ph=(n,x='')=>`<div class="ph" style="${im[n]?`background-image:url('${esc(im[n])}');`:''}${x}"></div>`;
   const row=(a,b)=>Array.from({length:b-a+1},(_,i)=>ph(a+i)).join('');
-  const raw=String(D.site.phone||'').replace(/\D/g,'').slice(-10),phone=raw||'8184841884';
+  const phone=WA();
   const founder=D.site.founder&&D.site.founder!=='Founder Name'?D.site.founder:'Chandu Goud';
   const evs=ALL.filter(e=>e.id!=='alb'&&e.id!=='fil').map(e=>{const it=e.items.filter(i=>st.sel[i.k]);return it.length?`<div class="ev"><h3>${esc(e.t)}</h3><p>${it.map(i=>st.sel[i.k].q+' '+LB[i.i]).join('<br>')}</p></div>`:''}).join('');
   const al=ALB.items.filter(i=>st.sel[i.k]),fl=FIL.items.filter(i=>st.sel[i.k]);
@@ -86,7 +87,7 @@ window.sendQ=async function(){
     const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/auto/upload`,{method:'POST',body:fd}),j=await r.json();
     if(!j.secure_url)throw new Error((j.error&&j.error.message)||'Upload failed');
     const msg=`📄 *New Quote Request* - ${I.n}\n${j.secure_url}`;
-    const url='https://wa.me/91'+String(D.site.phone).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(msg);
+    const url='https://wa.me/91'+WA()+'?text='+encodeURIComponent(msg);
     w?w.location.href=url:location.href=url;
   }catch(e){if(w)w.close();alert('Sorry, we could not create your quote PDF. '+e.message)}
   finally{if(host)host.remove();if(btn){btn.disabled=false;btn.textContent=old}}
