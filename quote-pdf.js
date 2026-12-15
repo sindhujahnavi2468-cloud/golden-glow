@@ -34,14 +34,14 @@ const CSS=`.qp2{width:1000px;background:#5A7058;color:#F1EDE0;font-family:'Cormo
 .qp2 .qabout{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;padding:70px 70px;align-items:center;background:#5A7058}
 .qp2 .qabout h2{font:400 44px Figtree,sans-serif;letter-spacing:.03em}.qp2 .qabout p{font:400 18px/1.55 Figtree,sans-serif;margin-bottom:14px}
 .qp2 .qwel{text-align:center;padding:80px 100px;font:400 30px/1.4 'Cormorant Garamond',serif}
-.qp2 .qbig{font:400 150px/1.02 'GG Display','Instrument Serif',serif;letter-spacing:0;text-align:center}
+.qp2 .qbig{font:400 130px/1.02 'GG Display','Instrument Serif',serif;letter-spacing:0;text-align:center}
 .qp2 .qpay{display:grid;grid-template-columns:repeat(3,1fr);padding:60px 90px 80px;text-align:center}.qp2 .qpay svg{width:110px;height:110px;margin-bottom:14px}
 .qp2 .qpay p{font:500 23px/1.4 'Cormorant Garamond',serif}.qp2 .qpay b{font-weight:700;display:block;font-size:24px}
 .qp2 .qev{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:42px 0}
-.qp2 .qev h3{font:400 54px/1.05 'GG Display','Instrument Serif',serif;padding-left:12%;letter-spacing:.01em}.qp2 .qev p{font:500 23px/1.45 'GG Text','Gilda Display','Cormorant Garamond',serif;text-align:center}
-.qp2 .qsec{text-align:center;padding:50px 130px}.qp2 .qsec h2{font:400 95px/1 'GG Display','Instrument Serif',serif;margin-bottom:22px}
+.qp2 .qev h3{font:400 48px/1.05 'GG Display','Instrument Serif',serif;padding-left:12%;letter-spacing:.01em}.qp2 .qev p{font:500 23px/1.45 'GG Text','Gilda Display','Cormorant Garamond',serif;text-align:center}
+.qp2 .qsec{text-align:center;padding:50px 130px}.qp2 .qsec h2{font:400 80px/1 'GG Display','Instrument Serif',serif;margin-bottom:22px}
 .qp2 .qsec small{display:block;font:500 28px/1.5 'GG Text','Gilda Display','Cormorant Garamond',serif;letter-spacing:.04em}.qp2 .qsec p{font:500 23px/1.5 'GG Text','Gilda Display','Cormorant Garamond',serif;margin-top:8px}
-.qp2 .qinv{text-align:center;padding:70px 40px 30px}.qp2 .qinv .qbig{font-size:120px;line-height:1.08}
+.qp2 .qinv{text-align:center;padding:70px 40px 30px}.qp2 .qinv .qbig{font-size:90px;line-height:1.08}
 .qp2 .qfor{text-align:center;font:500 16px Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.8;padding:6px 40px 40px}
 .qp2 .qtr{text-align:center;padding:30px 120px 20px;font:500 20px/1.5 'GG Text','Gilda Display','Cormorant Garamond',serif}.qp2 .qtr b{display:block;font-weight:500;font-size:22px}
 .qp2 .qnd{text-align:center;font:500 29px 'GG Text','Gilda Display','Cormorant Garamond',serif;padding:14px 60px 70px}`;
