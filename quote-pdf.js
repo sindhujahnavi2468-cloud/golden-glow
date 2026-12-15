@@ -3,6 +3,7 @@
    <script src="quote-pdf.js"></script>
    It replaces the old sendQ() (the long WhatsApp text). */
 (function(){
+console.log('quote-pdf.js v9 loaded');
 const CLOUD='uxijfqmh',PRESET='golden_quotes';
 const WA=()=>{const n=String(D.site.phone||'').replace(/\D/g,'').slice(-10);return n.length===10?n:'8184841884'};
 const LIB=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
@@ -14,7 +15,7 @@ const loadJS=u=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+u
 const FONTS='https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Figtree:wght@400;500&family=Poppins:wght@400;500&family=Mrs+Saint+Delafield&family=Cormorant+Garamond:wght@400;500;700&display=swap';
 const loadFonts=async()=>{if(!document.getElementById('qpf')){const l=document.createElement('link');l.id='qpf';l.rel='stylesheet';l.href=FONTS;document.head.appendChild(l);await new Promise(r=>{l.onload=r;l.onerror=r;setTimeout(r,5000)})}
 await Promise.all(['400 40px "Bodoni Moda"','400 20px Figtree','500 20px Figtree','400 20px Poppins','500 20px Poppins','40px "Mrs Saint Delafield"','500 20px "Cormorant Garamond"','700 20px "Cormorant Garamond"'].map(f=>document.fonts.load(f).catch(()=>{})))};
-const CSS=`.qp2{width:1000px;background:#5A7058;color:#F1EDE0;font-family:'Cormorant Garamond',serif;font-weight:500;overflow:hidden}
+const CSS=`.qp2{width:1000px;background:#5A7058;color:#F1EDE0;font-family:'Cormorant Garamond',serif;font-weight:500;overflow:hidden;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
 .qp2 *{box-sizing:border-box;margin:0;padding:0}
 .qp2 .qph{background-color:#4E634D;background-position:center;background-size:cover;background-repeat:no-repeat}
 .qp2 .qph:nth-child(even){background-color:#46593F}
@@ -77,7 +78,7 @@ window.sendQ=async function(){
   const L=lines();if(!L.length){alert('Please select at least one service.');return}
   const base=L.reduce((s,l)=>s+l.amt,0),pct=+D.quote.outstation||0,tot=Math.round(local()?base:base*(1+pct/100)),I=st.info;
   const btn=document.querySelector('#qc .nx'),old=btn&&btn.textContent;
-  if(btn){btn.disabled=true;btn.textContent='Preparing your quote…'}
+  if(btn){btn.disabled=true;btn.textContent='Preparing your quote… (v9)'}
   const w=window.open('','_blank');               /* opened now so the popup isn't blocked later */
   let host;
   try{
