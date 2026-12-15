@@ -3,7 +3,7 @@
    <script src="quote-pdf.js"></script>
    It replaces the old sendQ() (the long WhatsApp text). */
 (function(){
-console.log('quote-pdf.js v9 loaded');
+console.log('quote-pdf.js v10 loaded');
 const CLOUD='uxijfqmh',PRESET='golden_quotes';
 const WA=()=>{const n=String(D.site.phone||'').replace(/\D/g,'').slice(-10);return n.length===10?n:'8184841884'};
 const LIB=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
@@ -12,16 +12,19 @@ const LIB=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas
 const LB={cp:'Candid Photography',cv:'Cinematic Video',ep:'Event Photography',ev:'Event Videography',dr:'Drone'};
 const loadJS=u=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+u+'"]'))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('Could not load '+u));document.head.appendChild(s)});
 
-const FONTS='https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Figtree:wght@400;500&family=Poppins:wght@400;500&family=Mrs+Saint+Delafield&family=Cormorant+Garamond:wght@400;500;700&display=swap';
-const loadFonts=async()=>{if(!document.getElementById('qpf')){const l=document.createElement('link');l.id='qpf';l.rel='stylesheet';l.href=FONTS;document.head.appendChild(l);await new Promise(r=>{l.onload=r;l.onerror=r;setTimeout(r,5000)})}
-await Promise.all(['400 40px "Bodoni Moda"','400 20px Figtree','500 20px Figtree','400 20px Poppins','500 20px Poppins','40px "Mrs Saint Delafield"','500 20px "Cormorant Garamond"','700 20px "Cormorant Garamond"'].map(f=>document.fonts.load(f).catch(()=>{})))};
+const FONTS='https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Figtree:wght@400;500&family=Poppins:wght@400;500&family=Mrs+Saint+Delafield&family=Cormorant+Garamond:wght@400;500;700&family=Gilda+Display&display=swap';
+const FR=location.pathname.startsWith('/golden-glow/')?'/golden-glow/':'/';
+const ff=(n,f)=>`@font-face{font-family:'${n}';src:url('${FR}fonts/${f}.woff2') format('woff2'),url('${FR}fonts/${f}.woff') format('woff'),url('${FR}fonts/${f}.otf') format('opentype'),url('${FR}fonts/${f}.ttf') format('truetype')}`;
+const loadFonts=async()=>{if(!document.getElementById('qpf2')){const st2=document.createElement('style');st2.id='qpf2';st2.textContent=ff('GG Display','display')+ff('GG Text','text');document.head.appendChild(st2)}
+if(!document.getElementById('qpf')){const l=document.createElement('link');l.id='qpf';l.rel='stylesheet';l.href=FONTS;document.head.appendChild(l);await new Promise(r=>{l.onload=r;l.onerror=r;setTimeout(r,5000)})}
+await Promise.all(['400 40px "Bodoni Moda"','400 20px Figtree','500 20px Figtree','400 20px Poppins','500 20px Poppins','40px "Mrs Saint Delafield"','40px "GG Display"','30px "GG Text"','30px "Gilda Display"','500 20px "Cormorant Garamond"','700 20px "Cormorant Garamond"'].map(f=>document.fonts.load(f).catch(()=>{})))};
 const CSS=`.qp2{width:1000px;background:#5A7058;color:#F1EDE0;font-family:'Cormorant Garamond',serif;font-weight:500;overflow:hidden;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
 .qp2 *{box-sizing:border-box;margin:0;padding:0}
 .qp2 .qph{background-color:#4E634D;background-position:center;background-size:cover;background-repeat:no-repeat}
 .qp2 .qph:nth-child(even){background-color:#46593F}
 .qp2 .qhero{position:relative;height:540px}.qp2 .qhero .qph{position:absolute;inset:0}
 .qp2 .qov{position:absolute;inset:0;background:rgba(20,30,18,.22)}
-.qp2 .qhero h1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:400 72px/1.1 'Bodoni Moda',serif;letter-spacing:.02em;text-transform:uppercase}
+.qp2 .qhero h1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:400 72px/1.1 'GG Display','Bodoni Moda',serif;letter-spacing:.02em;text-transform:uppercase}
 .qp2 .qpill{display:inline-flex;align-items:center;gap:10px;background:#F1EDE0;color:#3d5239;border-radius:40px;padding:10px 24px;font:500 24px Figtree,sans-serif;letter-spacing:.03em}
 .qp2 .qpill svg{width:22px;height:22px}
 .qp2 .qhero .qpill{position:absolute;top:26px;right:34px}
@@ -31,17 +34,17 @@ const CSS=`.qp2{width:1000px;background:#5A7058;color:#F1EDE0;font-family:'Cormo
 .qp2 .qabout{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;padding:70px 70px;align-items:center;background:#5A7058}
 .qp2 .qabout h2{font:400 44px Figtree,sans-serif;letter-spacing:.03em}.qp2 .qabout p{font:400 18px/1.55 Figtree,sans-serif;margin-bottom:14px}
 .qp2 .qwel{text-align:center;padding:80px 100px;font:400 30px/1.4 'Cormorant Garamond',serif}
-.qp2 .qbig{font:400 92px/1.1 'Bodoni Moda',serif;letter-spacing:-.01em;text-align:center}
+.qp2 .qbig{font:400 92px/1.1 'GG Display','Bodoni Moda',serif;letter-spacing:-.01em;text-align:center}
 .qp2 .qpay{display:grid;grid-template-columns:repeat(3,1fr);padding:60px 90px 80px;text-align:center}.qp2 .qpay svg{width:110px;height:110px;margin-bottom:14px}
 .qp2 .qpay p{font:500 23px/1.4 'Cormorant Garamond',serif}.qp2 .qpay b{font-weight:700;display:block;font-size:24px}
 .qp2 .qev{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:42px 0}
-.qp2 .qev h3{font:400 30px 'Bodoni Moda',serif;padding-left:12%;letter-spacing:.01em}.qp2 .qev p{font:500 23px/1.45 'Cormorant Garamond',serif;text-align:center}
-.qp2 .qsec{text-align:center;padding:50px 130px}.qp2 .qsec h2{font:400 50px 'Bodoni Moda',serif;margin-bottom:22px}
-.qp2 .qsec small{display:block;font:500 28px/1.5 'Cormorant Garamond',serif;letter-spacing:.04em}.qp2 .qsec p{font:500 23px/1.5 'Cormorant Garamond',serif;margin-top:8px}
+.qp2 .qev h3{font:400 30px 'GG Display','Bodoni Moda',serif;padding-left:12%;letter-spacing:.01em}.qp2 .qev p{font:500 23px/1.45 'GG Text','Gilda Display','Cormorant Garamond',serif;text-align:center}
+.qp2 .qsec{text-align:center;padding:50px 130px}.qp2 .qsec h2{font:400 50px 'GG Display','Bodoni Moda',serif;margin-bottom:22px}
+.qp2 .qsec small{display:block;font:500 28px/1.5 'GG Text','Gilda Display','Cormorant Garamond',serif;letter-spacing:.04em}.qp2 .qsec p{font:500 23px/1.5 'GG Text','Gilda Display','Cormorant Garamond',serif;margin-top:8px}
 .qp2 .qinv{text-align:center;padding:70px 40px 30px}.qp2 .qinv .qbig{font-size:54px;line-height:1.35}
 .qp2 .qfor{text-align:center;font:500 16px Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.8;padding:6px 40px 40px}
-.qp2 .qtr{text-align:center;padding:30px 120px 20px;font:500 20px/1.5 'Cormorant Garamond',serif}.qp2 .qtr b{display:block;font-weight:500;font-size:22px}
-.qp2 .qnd{text-align:center;font:500 29px 'Cormorant Garamond',serif;padding:14px 60px 70px}`;
+.qp2 .qtr{text-align:center;padding:30px 120px 20px;font:500 20px/1.5 'GG Text','Gilda Display','Cormorant Garamond',serif}.qp2 .qtr b{display:block;font-weight:500;font-size:22px}
+.qp2 .qnd{text-align:center;font:500 29px 'GG Text','Gilda Display','Cormorant Garamond',serif;padding:14px 60px 70px}`;
 const PHONE='<svg viewBox="0 0 24 24" fill="#3d5239"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>';
 const donut=(n,t,s)=>{const C=2*Math.PI*36,d=n/100*C;return `<div><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="#2F3F2E" stroke-width="13"/><circle cx="50" cy="50" r="36" fill="none" stroke="#F1EDE0" stroke-width="13" stroke-dasharray="${d} ${C-d}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-family="Poppins,sans-serif" font-size="19" font-weight="400" fill="#F1EDE0">${n}%</text></svg><p><b>${t}</b>${s}</p></div>`};
 
@@ -78,7 +81,7 @@ window.sendQ=async function(){
   const L=lines();if(!L.length){alert('Please select at least one service.');return}
   const base=L.reduce((s,l)=>s+l.amt,0),pct=+D.quote.outstation||0,tot=Math.round(local()?base:base*(1+pct/100)),I=st.info;
   const btn=document.querySelector('#qc .nx'),old=btn&&btn.textContent;
-  if(btn){btn.disabled=true;btn.textContent='Preparing your quote… (v9)'}
+  if(btn){btn.disabled=true;btn.textContent='Preparing your quote… (v10)'}
   const w=window.open('','_blank');               /* opened now so the popup isn't blocked later */
   let host;
   try{
